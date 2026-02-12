@@ -48,7 +48,7 @@ class ContactsController extends Controller
                     ->orWhere('email', 'like', "%{$search}%")
                     ->orWhere('phone', 'like', "%{$search}%")
                     ->orWhere('company', 'like', "%{$search}%");
-            })
+            })->where('user_id', Auth::user()->id)
             ->orderBy('name')
             ->paginate(5);
 
